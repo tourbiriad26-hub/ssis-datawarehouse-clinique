@@ -1,0 +1,1786 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/23/2026 10:46:35 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ul7259"
+  DTS:CreatorName="ul7259\sql"
+  DTS:DTSID="{519BB354-7EBE-4A98-834A-027E0B6AE85A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="alimentation_dim_localisation_temps"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{9ABDFA61-EE40-49B9-AF29-2ABE9C868B20}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7138F122-A4B5-4E14-AFC4-50BA29E957B6}"
+      DTS:ObjectName="LocalHost.DW_LOC_Yassine">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_LOC_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_dim_localisation_temps-{7138F122-A4B5-4E14-AFC4-50BA29E957B6}LocalHost.DW_LOC_Yassine;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{DD6A46B2-A9E7-4DF7-958D-585DDCAADAC2}"
+      DTS:ObjectName="LocalHost.Location_Yassine">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=Location_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_dim_localisation_temps-{DD6A46B2-A9E7-4DF7-958D-585DDCAADAC2}LocalHost.Location_Yassine;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Alimentation Dim Localisation et Temps"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{B335ABEF-252B-4173-9A2A-BB82F613311F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Alimentation Dim Localisation et Temps"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation)"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DW_Location (Dim_Localisation)"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Localisation]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB].Columns[cpo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="cpo"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB].ExternalColumns[cpo]"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[cpo]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB].Columns[ville]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="ville"
+                      cachedSortKeyPosition="2"
+                      externalMetadataColumnId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB].ExternalColumns[ville]"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[ville]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB].ExternalColumns[id_localisation]"
+                      dataType="i4"
+                      name="id_localisation" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB].ExternalColumns[ville]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      name="ville" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB].ExternalColumns[cpo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="cpo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps)"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DW_Location (Dim_Temps)"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Temps]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].Columns[Mois]"
+                      cachedDataType="i4"
+                      cachedName="Mois"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Mois]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].Columns[Trimestre]"
+                      cachedDataType="i4"
+                      cachedName="Trimestre"
+                      cachedSortKeyPosition="2"
+                      externalMetadataColumnId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].ExternalColumns[Trimestre]"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Trimestre]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].Columns[Année]"
+                      cachedDataType="i4"
+                      cachedName="Année"
+                      cachedSortKeyPosition="3"
+                      externalMetadataColumnId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Année]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].ExternalColumns[id_temps]"
+                      dataType="i4"
+                      name="id_temps" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
+                      dataType="i4"
+                      name="Mois" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].ExternalColumns[Trimestre]"
+                      dataType="i4"
+                      name="Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="i4"
+                      name="Annee" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Extraire mois - Trimeste - Année de départ"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Inputs[Entrée de colonne dérivée].Columns[depart]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="depart"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].Columns[depart]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Mois]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Mois]"
+                      name="Mois"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[DATEPART]("m",#{Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].Columns[depart]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">DATEPART("m",depart)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Trimestre]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Trimestre]"
+                      name="Trimestre"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[DATEPART]("q",#{Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].Columns[depart]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">DATEPART("q",depart)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Année]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Année]"
+                      name="Année"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[DATEPART]("yyyy",#{Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].Columns[depart]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">DATEPART("yyyy",depart)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\Location (Client)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Location (Client)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[clients]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].Columns[cpo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].ExternalColumns[cpo]"
+                      length="5"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].Columns[cpo]"
+                      name="cpo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].Columns[ville]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].ExternalColumns[ville]"
+                      length="80"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].Columns[ville]"
+                      name="ville"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].ExternalColumns[noCli]"
+                      dataType="numeric"
+                      name="noCli"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].ExternalColumns[nom]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="nom" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].ExternalColumns[prenom]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="prenom" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].ExternalColumns[adresse]"
+                      codePage="1252"
+                      dataType="str"
+                      length="120"
+                      name="adresse" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].ExternalColumns[cpo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="cpo" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].ExternalColumns[ville]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      name="ville" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB].Columns[cpo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB].Columns[cpo]"
+                      name="cpo" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB].Columns[ville]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie d'erreur de source OLE DB].Columns[ville]"
+                      name="ville" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Location (LigneFic)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[lignesFic]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].Columns[depart]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].ExternalColumns[depart]"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].Columns[depart]"
+                      name="depart"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].ExternalColumns[noFic]"
+                      dataType="numeric"
+                      name="noFic"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].ExternalColumns[noLig]"
+                      dataType="numeric"
+                      name="noLig"
+                      precision="2" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].ExternalColumns[refart]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="refart" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].ExternalColumns[depart]"
+                      dataType="dbTimeStamp"
+                      name="depart" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].ExternalColumns[retour]"
+                      dataType="dbTimeStamp"
+                      name="retour" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].ExternalColumns[duree]"
+                      dataType="i4"
+                      name="duree" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie d'erreur de source OLE DB].Columns[depart]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie d'erreur de source OLE DB].Columns[depart]"
+                      name="depart" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche de cpo et ville dans Dim_Localisation"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Localisation]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Localisation]) [refTable]
+where [refTable].[cpo] = ? and [refTable].[ville] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_localisation" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ville" dataType="DT_STR" length="80" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="cpo" dataType="DT_STR" length="5" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[cpo]};#{Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[ville]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Inputs[Entrée de recherche].Columns[cpo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="cpo"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[cpo]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">cpo</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Inputs[Entrée de recherche].Columns[ville]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="ville"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[ville]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">ville</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche mois trimestre année dans Dim_Temps"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Temps]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Temps]) [refTable]
+where [refTable].[Mois] = ? and [refTable].[Trimestre] = ? and [refTable].[Annee] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_temps" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Mois" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Trimestre" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Annee" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Mois]};#{Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Trimestre]};#{Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Année]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Inputs[Entrée de recherche].Columns[Mois]"
+                      cachedDataType="i4"
+                      cachedName="Mois"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Mois]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Mois</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Inputs[Entrée de recherche].Columns[Trimestre]"
+                      cachedDataType="i4"
+                      cachedName="Trimestre"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Trimestre]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Trimestre</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Inputs[Entrée de recherche].Columns[Année]"
+                      cachedDataType="i4"
+                      cachedName="Année"
+                      cachedSortKeyPosition="3"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Année]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Annee</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons)"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier Client sur Cpo et Ville (éliminer doublons)"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Inputs[Entrée de tri].Columns[cpo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="cpo"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].Columns[cpo]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Inputs[Entrée de tri].Columns[ville]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="ville"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].Columns[ville]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[cpo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[cpo]"
+                      name="cpo"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].Columns[cpo]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[ville]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri].Columns[ville]"
+                      name="ville"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB].Columns[ville]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons)"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier sur mois trimestre année (éliminer doublons)"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Inputs[Entrée de tri].Columns[depart]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="depart"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].Columns[depart]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Inputs[Entrée de tri].Columns[Mois]"
+                      cachedDataType="i4"
+                      cachedName="Mois"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Mois]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Inputs[Entrée de tri].Columns[Trimestre]"
+                      cachedDataType="i4"
+                      cachedName="Trimestre"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Trimestre]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Inputs[Entrée de tri].Columns[Année]"
+                      cachedDataType="i4"
+                      cachedName="Année"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Année]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">3</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[depart]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[depart]"
+                      name="depart">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB].Columns[depart]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Mois]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Mois]"
+                      name="Mois"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Mois]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Trimestre]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Trimestre]"
+                      name="Trimestre"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Trimestre]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Année]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri].Columns[Année]"
+                      name="Année"
+                      sortKeyPosition="3">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée].Columns[Année]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de colonne dérivée]"
+              endId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Inputs[Entrée de tri]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation).Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de recherche sans correspondance1]"
+              endId="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps).Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de source OLE DB]"
+              endId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Inputs[Entrée de tri]"
+              name="Sortie de source OLE DB"
+              startId="Package\Alimentation Dim Localisation et Temps\Location (Client).Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de source OLE DB1]"
+              endId="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source OLE DB"
+              startId="Package\Alimentation Dim Localisation et Temps\Location (LigneFic).Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de tri]"
+              endId="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation.Inputs[Entrée de recherche]"
+              name="Sortie de tri"
+              startId="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons).Outputs[Sortie de tri]" />
+            <path
+              refId="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de tri1]"
+              endId="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps.Inputs[Entrée de recherche]"
+              name="Sortie de tri"
+              startId="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons).Outputs[Sortie de tri]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="264,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps"
+          TopLeft="100.71428592868,113.176470489032" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Alimentation Dim Localisation et Temps">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\Location (Client)"
+          TopLeft="137.857143150604,45.8823529009588" />
+        <NodeLayout
+          Size="299.2,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\Trier Client sur Cpo et Ville (éliminer doublons)"
+          TopLeft="127.142857413511,122.352941069223" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de source OLE DB]"
+          TopLeft="215.857143150604,87.4823529009588">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="60.8857142629065,34.8705881682647"
+              Start="0,0"
+              End="60.8857142629065,27.3705881682647">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.4352940841323" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.4352940841323"
+                    Point2="0,17.4352940841323"
+                    Point3="4,17.4352940841323" />
+                  <mssgle:LineSegment
+                    End="56.8857142629065,17.4352940841323" />
+                  <mssgle:CubicBezierSegment
+                    Point1="56.8857142629065,17.4352940841323"
+                    Point2="60.8857142629065,17.4352940841323"
+                    Point3="60.8857142629065,21.4352940841323" />
+                  <mssgle:LineSegment
+                    End="60.8857142629065,27.3705881682647" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="304,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation"
+          TopLeft="128.571428845123,218.705882161237" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de tri]"
+          TopLeft="278.657143129317,163.952941069223">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.7529410920135"
+              Start="0,0"
+              End="0,47.2529410920135">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.2529410920135" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="231.2,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation)"
+          TopLeft="146.42857174028,322.705882070077" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="280.571428845123,260.305882161237">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-18.5428571048437,62.3999999088399"
+              Start="0,0"
+              End="-18.5428571048437,54.8999999088399">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.19999995442" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.19999995442"
+                    Point2="0,31.19999995442"
+                    Point3="-4,31.19999995442" />
+                  <mssgle:LineSegment
+                    End="-14.5428571048437,31.19999995442" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-14.5428571048437,31.19999995442"
+                    Point2="-18.5428571048437,31.19999995442"
+                    Point3="-18.5428571048437,35.19999995442" />
+                  <mssgle:LineSegment
+                    End="-18.5428571048437,54.8999999088399" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-100.773440271172,36.19999995442,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\Location (LigneFic)"
+          TopLeft="527.857143980812,50.4705881910547" />
+        <NodeLayout
+          Size="280,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\Extraire mois - Trimeste - Année de départ"
+          TopLeft="535.714286854681,133.823529294463" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de source OLE DB1]"
+          TopLeft="611.457143980812,92.0705881910547">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64.2571428738686,41.7529411034085"
+              Start="0,0"
+              End="64.2571428738686,34.2529411034085">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.8764705517043" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.8764705517043"
+                    Point2="0,20.8764705517043"
+                    Point3="4,20.8764705517043" />
+                  <mssgle:LineSegment
+                    End="60.2571428738686,20.8764705517043" />
+                  <mssgle:CubicBezierSegment
+                    Point1="60.2571428738686,20.8764705517043"
+                    Point2="64.2571428738686,20.8764705517043"
+                    Point3="64.2571428738686,24.8764705517043" />
+                  <mssgle:LineSegment
+                    End="64.2571428738686,34.2529411034085" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="316,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\Trier sur mois trimestre année (éliminer doublons)"
+          TopLeft="508.571429654044,212.588235107776" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de colonne dérivée]"
+          TopLeft="675.714286854681,175.423529294463">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.1428572006372,37.1647058133127"
+              Start="0,0"
+              End="-9.1428572006372,29.6647058133127">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.5823529066563" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.5823529066563"
+                    Point2="0,18.5823529066563"
+                    Point3="-4,18.5823529066563" />
+                  <mssgle:LineSegment
+                    End="-5.1428572006372,18.5823529066563" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.1428572006372,18.5823529066563"
+                    Point2="-9.1428572006372,18.5823529066563"
+                    Point3="-9.1428572006372,22.5823529066563" />
+                  <mssgle:LineSegment
+                    End="-9.1428572006372,29.6647058133127" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="315.2,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps"
+          TopLeft="533.571429707262,295.941176211184" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de tri1]"
+          TopLeft="666.571429654044,254.188235107776">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="24.6000000532187,41.7529411034085"
+              Start="0,0"
+              End="24.6000000532187,34.2529411034085">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.8764705517042" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.8764705517042"
+                    Point2="0,20.8764705517042"
+                    Point3="4,20.8764705517042" />
+                  <mssgle:LineSegment
+                    End="20.6000000532187,20.8764705517042" />
+                  <mssgle:CubicBezierSegment
+                    Point1="20.6000000532187,20.8764705517042"
+                    Point2="24.6000000532187,20.8764705517042"
+                    Point3="24.6000000532187,24.8764705517042" />
+                  <mssgle:LineSegment
+                    End="24.6000000532187,34.2529411034085" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps)"
+          TopLeft="546.428572591774,380.823529077958" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim Localisation et Temps.Paths[Sortie de recherche sans correspondance1]"
+          TopLeft="691.171429707262,337.541176211184">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-40.7428571154878,43.2823528667737"
+              Start="0,0"
+              End="-40.7428571154878,35.7823528667737">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.6411764333868" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.6411764333868"
+                    Point2="0,21.6411764333868"
+                    Point3="-4,21.6411764333868" />
+                  <mssgle:LineSegment
+                    End="-36.7428571154878,21.6411764333868" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-36.7428571154878,21.6411764333868"
+                    Point2="-40.7428571154878,21.6411764333868"
+                    Point3="-40.7428571154878,25.6411764333868" />
+                  <mssgle:LineSegment
+                    End="-40.7428571154878,35.7823528667737" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-111.873440276494,26.6411764333868,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim Localisation et Temps\Location (Client)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim Localisation et Temps\Recherche de cpo et ville dans Dim_Localisation">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Localisation]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Localisation)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim Localisation et Temps\Location (LigneFic)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim Localisation et Temps\Recherche mois trimestre année dans Dim_Temps">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Temps]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim Localisation et Temps\DW_Location (Dim_Temps)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

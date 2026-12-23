@@ -1,0 +1,1450 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2/4/2026 2:41:27 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ul7259"
+  DTS:CreatorName="ul7259\sql"
+  DTS:DTSID="{566EA204-D950-4CFD-866F-4F9259126583}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="alimentation_Dim_Localisation"
+  DTS:PackageType="5"
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{039A49E9-6507-4B39-B0AF-3B71CCA18AD3}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[C:\Users\sql\Downloads\CLINIQUE (1).accdb]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{EFDAD3F0-3B7F-4893-9EAB-C13FF8C98849}"
+      DTS:ObjectName="C:\Users\sql\Downloads\CLINIQUE (1).accdb">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=C:\Users\sql\Downloads\CLINIQUE (1).accdb;Provider=Microsoft.ACE.OLEDB.12.0;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[C:\Users\sql\Downloads\CLINIQUE (1).accdb 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6347FDD6-25D1-4778-9079-B416DC61EAD9}"
+      DTS:ObjectName="C:\Users\sql\Downloads\CLINIQUE (1).accdb 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=C:\Users\sql\Downloads\CLINIQUE (1).accdb;Provider=Microsoft.ACE.OLEDB.12.0;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yass]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{345955D0-3B74-4DED-81A5-6DF3C769330C}"
+      DTS:ObjectName="LocalHost.DW_CLINIQUE_Yass">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_CLINIQUE_Yass;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_Dim_Localisation-{345955D0-3B74-4DED-81A5-6DF3C769330C}LocalHost.DW_CLINIQUE_Yass;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{735E08C5-3DFF-4529-ACFA-7894D14856F5}"
+      DTS:ObjectName="LocalHost.DW_CLINIQUE_Yassine">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_CLINIQUE_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_Dim_Localisation-{735E08C5-3DFF-4529-ACFA-7894D14856F5}LocalHost.DW_CLINIQUE_Yassine;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{80DC1917-0D76-4093-B059-EB2EEB84CC18}"
+      DTS:ObjectName="LocalHost.DW_CLINIQUE_Yassine 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_CLINIQUE_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_Dim_Localisation-{80DC1917-0D76-4093-B059-EB2EEB84CC18}LocalHost.DW_CLINIQUE_Yassine 1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9EA27684-245B-4E31-8303-51F9CC091C02}"
+      DTS:ObjectName="LocalHost.DW_LOC_Yassine">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_LOC_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_Dim_Localisation-{9EA27684-245B-4E31-8303-51F9CC091C02}LocalHost.DW_LOC_Yassine;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4B14733C-326D-4029-93E8-4AB00066FC9F}"
+      DTS:ObjectName="LocalHost.DW_LOC_Yassine 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_LOC_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_Dim_Localisation-{4B14733C-326D-4029-93E8-4AB00066FC9F}LocalHost.DW_LOC_Yassine 1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\alimentation Dim_Localisation"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{EF4777D8-4F81-4D01-B62B-9BC7BAB9CC20}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="alimentation Dim_Localisation"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\alimentation Dim_Localisation\client"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="client"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Client</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\alimentation Dim_Localisation\client.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[C:\Users\sql\Downloads\CLINIQUE (1).accdb]"
+                  connectionManagerRefId="Package.ConnectionManagers[C:\Users\sql\Downloads\CLINIQUE (1).accdb]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliNum]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliNum]"
+                      length="10"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliNum]"
+                      name="CliNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliType]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliType]"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliType]"
+                      name="CliType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliNom]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliNom]"
+                      length="30"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliNom]"
+                      name="CliNom"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliRue]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliRue]"
+                      length="35"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliRue]"
+                      name="CliRue"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliLocalite]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliLocalite]"
+                      length="35"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliLocalite]"
+                      name="CliLocalite"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliDep]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliDep]"
+                      length="2"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliDep]"
+                      name="CliDep"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliCP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliCP]"
+                      length="5"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliCP]"
+                      name="CliCP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliTel]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliTel]"
+                      length="10"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliTel]"
+                      name="CliTel"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliSiteWeb]"
+                      dataType="nText"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliSiteWeb]"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliSiteWeb]"
+                      name="CliSiteWeb"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[Clidepuis]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[Clidepuis]"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[Clidepuis]"
+                      name="Clidepuis"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliRemise]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliRemise]"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliRemise]"
+                      name="CliRemise"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliNum]"
+                      dataType="wstr"
+                      length="10"
+                      name="CliNum" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliType]"
+                      dataType="i2"
+                      name="CliType" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliNom]"
+                      dataType="wstr"
+                      length="30"
+                      name="CliNom" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliRue]"
+                      dataType="wstr"
+                      length="35"
+                      name="CliRue" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliLocalite]"
+                      dataType="wstr"
+                      length="35"
+                      name="CliLocalite" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliDep]"
+                      dataType="wstr"
+                      length="2"
+                      name="CliDep" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliCP]"
+                      dataType="wstr"
+                      length="5"
+                      name="CliCP" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliTel]"
+                      dataType="wstr"
+                      length="10"
+                      name="CliTel" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliSiteWeb]"
+                      dataType="nText"
+                      name="CliSiteWeb" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[Clidepuis]"
+                      dataType="date"
+                      name="Clidepuis" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].ExternalColumns[CliRemise]"
+                      dataType="r4"
+                      name="CliRemise" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliNum]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliNum]"
+                      name="CliNum" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliType]"
+                      dataType="i2"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliType]"
+                      name="CliType" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliNom]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliNom]"
+                      name="CliNom" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliRue]"
+                      dataType="wstr"
+                      length="35"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliRue]"
+                      name="CliRue" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliLocalite]"
+                      dataType="wstr"
+                      length="35"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliLocalite]"
+                      name="CliLocalite" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliDep]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliDep]"
+                      name="CliDep" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliCP]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliCP]"
+                      name="CliCP" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliTel]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliTel]"
+                      name="CliTel" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliSiteWeb]"
+                      dataType="nText"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliSiteWeb]"
+                      name="CliSiteWeb" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[Clidepuis]"
+                      dataType="date"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[Clidepuis]"
+                      name="Clidepuis" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliRemise]"
+                      dataType="r4"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[CliRemise]"
+                      name="CliRemise" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\alimentation Dim_Localisation\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\alimentation Dim_Localisation\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Conversion de données.Inputs[Entrée de conversion de données].Columns[CliLocalite]"
+                      cachedDataType="wstr"
+                      cachedLength="35"
+                      cachedName="CliLocalite"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliLocalite]" />
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Conversion de données.Inputs[Entrée de conversion de données].Columns[CliDep]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="CliDep"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliDep]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\alimentation Dim_Localisation\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of CliLocalite]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="35"
+                      lineageId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of CliLocalite]"
+                      name="Copy of CliLocalite"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliLocalite]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of CliDep]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="2"
+                      lineageId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of CliDep]"
+                      name="Copy of CliDep"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliDep]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\alimentation Dim_Localisation\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\alimentation Dim_Localisation\Dim_Localisation"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Dim_Localisation"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Localisation]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\alimentation Dim_Localisation\Dim_Localisation.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine 1]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB].Columns[CliLocalite]"
+                      cachedDataType="wstr"
+                      cachedLength="35"
+                      cachedName="CliLocalite"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB].ExternalColumns[ville]"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliLocalite]" />
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB].Columns[CliDep]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="CliDep"
+                      cachedSortKeyPosition="2"
+                      externalMetadataColumnId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB].ExternalColumns[departement]"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliDep]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_localisation]"
+                      dataType="i4"
+                      name="id_localisation" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB].ExternalColumns[ville]"
+                      dataType="wstr"
+                      length="35"
+                      name="ville" />
+                    <externalMetadataColumn
+                      refId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB].ExternalColumns[departement]"
+                      dataType="wstr"
+                      length="2"
+                      name="departement" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\alimentation Dim_Localisation\Dim_Localisation.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Dim_Localisation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\alimentation Dim_Localisation\Dim_Localisation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Dim_Localisation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\alimentation Dim_Localisation\Dim_Localisation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\alimentation Dim_Localisation\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Localisation]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Localisation]) [refTable]
+where [refTable].[ville] = ? and [refTable].[departement] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_localisation" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ville" dataType="DT_WSTR" length="35" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="departement" dataType="DT_WSTR" length="2" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliLocalite]};#{Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliDep]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\alimentation Dim_Localisation\Recherche.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\alimentation Dim_Localisation\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Recherche.Inputs[Entrée de recherche].Columns[CliLocalite]"
+                      cachedDataType="wstr"
+                      cachedLength="35"
+                      cachedName="CliLocalite"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliLocalite]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">ville</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Recherche.Inputs[Entrée de recherche].Columns[CliDep]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="CliDep"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliDep]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">departement</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\alimentation Dim_Localisation\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\alimentation Dim_Localisation\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\alimentation Dim_Localisation\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\alimentation Dim_Localisation\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\alimentation Dim_Localisation\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\alimentation Dim_Localisation\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\alimentation Dim_Localisation\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\alimentation Dim_Localisation\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\alimentation Dim_Localisation\Trier"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliNum]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="CliNum"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliNum]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliType]"
+                      cachedDataType="i2"
+                      cachedName="CliType"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliType]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliNom]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="CliNom"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliNom]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliRue]"
+                      cachedDataType="wstr"
+                      cachedLength="35"
+                      cachedName="CliRue"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliRue]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliLocalite]"
+                      cachedDataType="wstr"
+                      cachedLength="35"
+                      cachedName="CliLocalite"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliLocalite]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliDep]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="CliDep"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliDep]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliCP]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="CliCP"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliCP]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliTel]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="CliTel"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliTel]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliSiteWeb]"
+                      cachedDataType="nText"
+                      cachedName="CliSiteWeb"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliSiteWeb]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[Clidepuis]"
+                      cachedDataType="date"
+                      cachedName="Clidepuis"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[Clidepuis]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri].Columns[CliRemise]"
+                      cachedDataType="r4"
+                      cachedName="CliRemise"
+                      lineageId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliRemise]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliNum]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliNum]"
+                      name="CliNum">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliNum]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliType]"
+                      dataType="i2"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliType]"
+                      name="CliType">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliType]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliNom]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliNom]"
+                      name="CliNom">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliNom]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliRue]"
+                      dataType="wstr"
+                      length="35"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliRue]"
+                      name="CliRue">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliRue]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliLocalite]"
+                      dataType="wstr"
+                      length="35"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliLocalite]"
+                      name="CliLocalite"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliLocalite]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliDep]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliDep]"
+                      name="CliDep"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliDep]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliCP]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliCP]"
+                      name="CliCP">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliCP]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliTel]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliTel]"
+                      name="CliTel">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliTel]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliSiteWeb]"
+                      dataType="nText"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliSiteWeb]"
+                      name="CliSiteWeb">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliSiteWeb]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[Clidepuis]"
+                      dataType="date"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[Clidepuis]"
+                      name="Clidepuis">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[Clidepuis]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliRemise]"
+                      dataType="r4"
+                      lineageId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri].Columns[CliRemise]"
+                      name="CliRemise">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB].Columns[CliRemise]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\alimentation Dim_Localisation.Paths[Sortie de conversion de données]"
+              endId="Package\alimentation Dim_Localisation\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de conversion de données"
+              startId="Package\alimentation Dim_Localisation\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\alimentation Dim_Localisation.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\alimentation Dim_Localisation\Dim_Localisation.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\alimentation Dim_Localisation\Recherche.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\alimentation Dim_Localisation.Paths[Sortie de source OLE DB]"
+              endId="Package\alimentation Dim_Localisation\Trier.Inputs[Entrée de tri]"
+              name="Sortie de source OLE DB"
+              startId="Package\alimentation Dim_Localisation\client.Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\alimentation Dim_Localisation.Paths[Sortie de tri]"
+              endId="Package\alimentation Dim_Localisation\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Sortie de tri"
+              startId="Package\alimentation Dim_Localisation\Trier.Outputs[Sortie de tri]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="218.4,41.6"
+          Id="Package\alimentation Dim_Localisation"
+          TopLeft="112.14285738158,73.4117646415341" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\alimentation Dim_Localisation">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\alimentation Dim_Localisation\Conversion de données"
+          TopLeft="361.428572197958,149.882352809799" />
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\alimentation Dim_Localisation\Dim_Localisation"
+          TopLeft="204.285714720585,412.176470226947" />
+        <NodeLayout
+          Size="100,41.6"
+          Id="Package\alimentation Dim_Localisation\Trier"
+          TopLeft="392.857143693433,55.0588234811506" />
+        <NodeLayout
+          Size="103.2,41.6"
+          Id="Package\alimentation Dim_Localisation\client"
+          TopLeft="188.571428972848,48.1764705460068" />
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\alimentation Dim_Localisation\Recherche"
+          TopLeft="312.142857807327,286.764705630993" />
+        <EdgeLayout
+          Id="Package\alimentation Dim_Localisation.Paths[Sortie de source OLE DB]"
+          TopLeft="291.771428972848,72.4176470135787">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="101.085714720585,0"
+              Start="0,0"
+              End="93.5857147205846,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="93.5857147205846,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\alimentation Dim_Localisation.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="375.742857807327,328.364705630993">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-92.6571430867422,83.811764595954"
+              Start="0,0"
+              End="-92.6571430867422,76.311764595954">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.905882297977" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.905882297977"
+                    Point2="0,41.905882297977"
+                    Point3="-4,41.905882297977" />
+                  <mssgle:LineSegment
+                    End="-88.6571430867422,41.905882297977" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-88.6571430867422,41.905882297977"
+                    Point2="-92.6571430867422,41.905882297977"
+                    Point3="-92.6571430867422,45.905882297977" />
+                  <mssgle:LineSegment
+                    End="-92.6571430867422,76.311764595954" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-137.830583262121,46.905882297977,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\alimentation Dim_Localisation.Paths[Sortie de conversion de données]"
+          TopLeft="455.428572197958,191.482352809799">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-79.6857143906308,95.282352821194"
+              Start="0,0"
+              End="-79.6857143906308,87.782352821194">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.641176410597" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,43.641176410597"
+                    Point2="0,47.641176410597"
+                    Point3="-4,47.641176410597" />
+                  <mssgle:LineSegment
+                    End="-75.6857143906308,47.641176410597" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-75.6857143906308,47.641176410597"
+                    Point2="-79.6857143906308,47.641176410597"
+                    Point3="-79.6857143906308,51.641176410597" />
+                  <mssgle:LineSegment
+                    End="-79.6857143906308,87.782352821194" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\alimentation Dim_Localisation.Paths[Sortie de tri]"
+          TopLeft="442.857143693433,96.6588234811506">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.5714285045253,53.2235293286482"
+              Start="0,0"
+              End="12.5714285045253,45.7235293286482">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.6117646643241" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.6117646643241"
+                    Point2="0,26.6117646643241"
+                    Point3="4,26.6117646643241" />
+                  <mssgle:LineSegment
+                    End="8.57142850452533,26.6117646643241" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.57142850452533,26.6117646643241"
+                    Point2="12.5714285045253,26.6117646643241"
+                    Point3="12.5714285045253,30.6117646643241" />
+                  <mssgle:LineSegment
+                    End="12.5714285045253,45.7235293286482" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\alimentation Dim_Localisation\Dim_Localisation">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\alimentation Dim_Localisation\client">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\alimentation Dim_Localisation\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Localisation]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

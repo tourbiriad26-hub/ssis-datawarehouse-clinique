@@ -1,0 +1,2551 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/23/2026 11:47:37 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ul7259"
+  DTS:CreatorName="ul7259\sql"
+  DTS:DTSID="{AEBF0229-8F9A-48F4-99A5-5DB7FA8946DF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{063E6840-E7CD-418A-B38B-AABBCAD5E261}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_LOC_Yassine]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{834FA081-7FBC-413A-B586-14DBCFACF9ED}"
+      DTS:ObjectName="LocalHost.DW_LOC_Yassine">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_LOC_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{834FA081-7FBC-413A-B586-14DBCFACF9ED}LocalHost.DW_LOC_Yassine;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{055F0326-EA55-4271-805E-790E77EAEBBA}"
+      DTS:ObjectName="LocalHost.Location_Yassine">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=Location_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{055F0326-EA55-4271-805E-790E77EAEBBA}LocalHost.Location_Yassine;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Alimentation Dim_article"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{14A90A14-892B-4ACC-B007-7D1BB6044CE6}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Alimentation Dim_article"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Alimentation Dim_article\Jointure de fusion"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Jointure de fusion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Combine deux flux de données triés en un seul à l'aide de la jointure FULL, LEFT ou INNER. Nous recommandons cette transformation lorsque les flux de données peuvent être triés au niveau de leurs sources."
+              name="Jointure de fusion"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de jointure à effectuer."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre de colonnes dans la clé de tri."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs NULL sont traitées comme valeurs égales."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indique le nombre maximal de mémoires tampons demandées par entrée avant blocage."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion]"
+                  hasSideEffects="true"
+                  name="Entrée gauche de jointure de fusion">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[codeGam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeGam"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeGam]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeCate]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[refart]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="refart"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[refart]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="designation"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[designation]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[codeTarif]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeTarif"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeTarif]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée droite de jointure de fusion]"
+                  hasSideEffects="true"
+                  name="Entrée droite de jointure de fusion">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée droite de jointure de fusion].Columns[codeGam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeGam"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Outputs[Sortie de tri].Columns[codeGam]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée droite de jointure de fusion].Columns[libelle_gam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="libelle_gam"
+                      lineageId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Outputs[Sortie de tri].Columns[libelle_gam]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion]"
+                  isSorted="true"
+                  name="Sortie de jointure de fusion">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[libelle_gam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[libelle_gam]"
+                      name="libelle_gam">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée droite de jointure de fusion].Columns[libelle_gam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[codeCate]"
+                      name="codeCate">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[codeCate]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[refart]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[refart]"
+                      name="refart">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[refart]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[designation]"
+                      name="designation">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[designation]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[codeGam]"
+                      name="codeGam"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[codeGam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[codeTarif]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[codeTarif]"
+                      name="codeTarif">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion].Columns[codeTarif]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Jointure de fusion 1"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Jointure de fusion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Combine deux flux de données triés en un seul à l'aide de la jointure FULL, LEFT ou INNER. Nous recommandons cette transformation lorsque les flux de données peuvent être triés au niveau de leurs sources."
+              name="Jointure de fusion 1"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de jointure à effectuer."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre de colonnes dans la clé de tri."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs NULL sont traitées comme valeurs égales."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indique le nombre maximal de mémoires tampons demandées par entrée avant blocage."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée gauche de jointure de fusion]"
+                  hasSideEffects="true"
+                  name="Entrée gauche de jointure de fusion">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée gauche de jointure de fusion].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim_article\Trier sur codeCate.Outputs[Sortie de tri].Columns[codeCate]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée gauche de jointure de fusion].Columns[libelle_gam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="libelle_gam"
+                      lineageId="Package\Alimentation Dim_article\Trier sur codeCate.Outputs[Sortie de tri].Columns[libelle_gam]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée droite de jointure de fusion]"
+                  hasSideEffects="true"
+                  name="Entrée droite de jointure de fusion">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée droite de jointure de fusion].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim_article\Trier L sur CodeCate.Outputs[Sortie de tri].Columns[codeCate]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée droite de jointure de fusion].Columns[libelle_Cat]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="libelle_Cat"
+                      lineageId="Package\Alimentation Dim_article\Trier L sur CodeCate.Outputs[Sortie de tri].Columns[libelle_Cat]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Jointure de fusion 1.Outputs[Sortie de jointure de fusion]"
+                  name="Sortie de jointure de fusion">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion 1.Outputs[Sortie de jointure de fusion].Columns[libelle_gam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion 1.Outputs[Sortie de jointure de fusion].Columns[libelle_gam]"
+                      name="libelle_gam">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée gauche de jointure de fusion].Columns[libelle_gam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure de fusion 1.Outputs[Sortie de jointure de fusion].Columns[libelle_Cat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion 1.Outputs[Sortie de jointure de fusion].Columns[libelle_Cat]"
+                      name="libelle_Cat">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée droite de jointure de fusion].Columns[libelle_Cat]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Jointure de fusion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Combine deux flux de données triés en un seul à l'aide de la jointure FULL, LEFT ou INNER. Nous recommandons cette transformation lorsque les flux de données peuvent être triés au niveau de leurs sources."
+              name="Jointure sur CodeCate et CodeGam"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de jointure à effectuer."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre de colonnes dans la clé de tri."
+                  name="NumKeyColumns">2</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs NULL sont traitées comme valeurs égales."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indique le nombre maximal de mémoires tampons demandées par entrée avant blocage."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion]"
+                  hasSideEffects="true"
+                  name="Entrée gauche de jointure de fusion">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion].Columns[codeGam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeGam"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[codeGam]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[codeCate]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion].Columns[refart]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="refart"
+                      lineageId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[refart]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion].Columns[designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="designation"
+                      lineageId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[designation]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée droite de jointure de fusion]"
+                  hasSideEffects="true"
+                  name="Entrée droite de jointure de fusion">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée droite de jointure de fusion].Columns[codeGam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeGam"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeGam]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée droite de jointure de fusion].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeCate]" />
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée droite de jointure de fusion].Columns[codeTarif]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeTarif"
+                      lineageId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeTarif]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion]"
+                  isSorted="true"
+                  name="Sortie de jointure de fusion">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[refart]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[refart]"
+                      name="refart">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion].Columns[refart]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[designation]"
+                      name="designation">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion].Columns[designation]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeGam]"
+                      name="codeGam"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion].Columns[codeGam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeCate]"
+                      name="codeCate"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion].Columns[codeCate]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeTarif]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeTarif]"
+                      name="codeTarif">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonne d'entrée associée à cette colonne de sortie"
+                          name="InputColumnID">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée droite de jointure de fusion].Columns[codeTarif]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Location (Article)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Location (Article)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[articles]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim_article\Location (Article).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[refart]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].ExternalColumns[refart]"
+                      length="3"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[refart]"
+                      name="refart"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].ExternalColumns[designation]"
+                      length="80"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[designation]"
+                      name="designation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].ExternalColumns[codeGam]"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[codeGam]"
+                      name="codeGam"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].ExternalColumns[codeCate]"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[codeCate]"
+                      name="codeCate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].ExternalColumns[refart]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="refart" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].ExternalColumns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      name="designation" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].ExternalColumns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="codeGam" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].ExternalColumns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="codeCate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[refart]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[refart]"
+                      name="refart" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[designation]"
+                      name="designation" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[codeGam]"
+                      name="codeGam" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[codeCate]"
+                      name="codeCate" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Location (Categorie)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Location (Categorie)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[categories]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim_article\Location (Categorie).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].ExternalColumns[codeCate]"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].Columns[codeCate]"
+                      name="codeCate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].Columns[libelle_Cat]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].ExternalColumns[libelle]"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].Columns[libelle_Cat]"
+                      name="libelle_Cat"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].ExternalColumns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="codeCate" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].ExternalColumns[libelle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="libelle" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB].Columns[codeCate]"
+                      name="codeCate" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB].Columns[libelle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB].Columns[libelle]"
+                      name="libelle" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Location (Gammes)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Location (Gammes)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[gammes]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim_article\Location (Gammes).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].ExternalColumns[codeGam]"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].Columns[codeGam]"
+                      name="codeGam"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].Columns[libelle_gam]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].ExternalColumns[libelle]"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].Columns[libelle_gam]"
+                      name="libelle_gam"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].ExternalColumns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="codeGam" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].ExternalColumns[libelle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="libelle" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB].Columns[codeGam]"
+                      name="codeGam" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB].Columns[libelle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB].Columns[libelle]"
+                      name="libelle" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Location(GrilleTarifs)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Location(GrilleTarifs)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[grilleTarifs]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.Location_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].ExternalColumns[codeGam]"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeGam]"
+                      name="codeGam"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].ExternalColumns[codeCate]"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeCate]"
+                      name="codeCate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeTarif]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].ExternalColumns[codeTarif]"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeTarif]"
+                      name="codeTarif"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].ExternalColumns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="codeGam" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].ExternalColumns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="codeCate" />
+                    <externalMetadataColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].ExternalColumns[codeTarif]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="codeTarif" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[codeGam]"
+                      name="codeGam" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[codeCate]"
+                      name="codeCate" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[codeTarif]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[codeTarif]"
+                      name="codeTarif" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier Art sur CodeGam et CodeCate"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Inputs[Entrée de tri].Columns[refart]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="refart"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[refart]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Inputs[Entrée de tri].Columns[designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="designation"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[designation]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Inputs[Entrée de tri].Columns[codeGam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeGam"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[codeGam]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Inputs[Entrée de tri].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      lineageId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[codeCate]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[refart]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[refart]"
+                      name="refart">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[refart]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[designation]"
+                      name="designation">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[designation]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[codeGam]"
+                      name="codeGam"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[codeGam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri].Columns[codeCate]"
+                      name="codeCate"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB].Columns[codeCate]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier Gammes sur CodeGam"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Inputs[Entrée de tri].Columns[codeGam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeGam"
+                      lineageId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].Columns[codeGam]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Inputs[Entrée de tri].Columns[libelle_gam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="libelle_gam"
+                      lineageId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].Columns[libelle_gam]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Outputs[Sortie de tri].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Outputs[Sortie de tri].Columns[codeGam]"
+                      name="codeGam"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].Columns[codeGam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Outputs[Sortie de tri].Columns[libelle_gam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Outputs[Sortie de tri].Columns[libelle_gam]"
+                      name="libelle_gam">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB].Columns[libelle_gam]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier GrilleTarifs sur CodeGamet CodeCate"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Inputs[Entrée de tri].Columns[codeGam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeGam"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeGam]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Inputs[Entrée de tri].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeCate]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Inputs[Entrée de tri].Columns[codeTarif]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeTarif"
+                      lineageId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeTarif]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeGam]"
+                      name="codeGam"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeGam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeCate]"
+                      name="codeCate"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeCate]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeTarif]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri].Columns[codeTarif]"
+                      name="codeTarif">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB].Columns[codeTarif]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Trier L sur CodeCate"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier L sur CodeCate"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Trier L sur CodeCate.Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier L sur CodeCate.Inputs[Entrée de tri].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      lineageId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].Columns[codeCate]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier L sur CodeCate.Inputs[Entrée de tri].Columns[libelle_Cat]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="libelle_Cat"
+                      lineageId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].Columns[libelle_Cat]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Trier L sur CodeCate.Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier L sur CodeCate.Outputs[Sortie de tri].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Trier L sur CodeCate.Outputs[Sortie de tri].Columns[codeCate]"
+                      name="codeCate"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].Columns[codeCate]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier L sur CodeCate.Outputs[Sortie de tri].Columns[libelle_Cat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Trier L sur CodeCate.Outputs[Sortie de tri].Columns[libelle_Cat]"
+                      name="libelle_Cat">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB].Columns[libelle_Cat]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Trier sur codeCate"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier sur codeCate"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Trier sur codeCate.Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur codeCate.Inputs[Entrée de tri].Columns[libelle_gam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="libelle_gam"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[libelle_gam]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur codeCate.Inputs[Entrée de tri].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      lineageId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[codeCate]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Trier sur codeCate.Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur codeCate.Outputs[Sortie de tri].Columns[libelle_gam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Alimentation Dim_article\Trier sur codeCate.Outputs[Sortie de tri].Columns[libelle_gam]"
+                      name="libelle_gam">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[libelle_gam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur codeCate.Outputs[Sortie de tri].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Trier sur codeCate.Outputs[Sortie de tri].Columns[codeCate]"
+                      name="codeCate"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion].Columns[codeCate]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Alimentation Dim_article\Trier sur CodeGam"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier sur CodeGam"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Alimentation Dim_article\Trier sur CodeGam.Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Inputs[Entrée de tri].Columns[refart]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="refart"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[refart]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Inputs[Entrée de tri].Columns[designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="designation"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[designation]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Inputs[Entrée de tri].Columns[codeGam]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeGam"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeGam]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Inputs[Entrée de tri].Columns[codeCate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="codeCate"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeCate]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Inputs[Entrée de tri].Columns[codeTarif]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="codeTarif"
+                      lineageId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeTarif]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[refart]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[refart]"
+                      name="refart">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[refart]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[designation]"
+                      name="designation">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[designation]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeGam]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeGam]"
+                      name="codeGam"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeGam]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeCate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeCate]"
+                      name="codeCate">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeCate]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeTarif]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri].Columns[codeTarif]"
+                      name="codeTarif">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion].Columns[codeTarif]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de jointure de fusion]"
+              endId="Package\Alimentation Dim_article\Trier sur CodeGam.Inputs[Entrée de tri]"
+              name="Sortie de jointure de fusion"
+              startId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Outputs[Sortie de jointure de fusion]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de jointure de fusion1]"
+              endId="Package\Alimentation Dim_article\Trier sur codeCate.Inputs[Entrée de tri]"
+              name="Sortie de jointure de fusion"
+              startId="Package\Alimentation Dim_article\Jointure de fusion.Outputs[Sortie de jointure de fusion]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de source OLE DB]"
+              endId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Inputs[Entrée de tri]"
+              name="Sortie de source OLE DB"
+              startId="Package\Alimentation Dim_article\Location (Article).Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de source OLE DB1]"
+              endId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Inputs[Entrée de tri]"
+              name="Sortie de source OLE DB"
+              startId="Package\Alimentation Dim_article\Location(GrilleTarifs).Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de source OLE DB2]"
+              endId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Inputs[Entrée de tri]"
+              name="Sortie de source OLE DB"
+              startId="Package\Alimentation Dim_article\Location (Gammes).Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de source OLE DB3]"
+              endId="Package\Alimentation Dim_article\Trier L sur CodeCate.Inputs[Entrée de tri]"
+              name="Sortie de source OLE DB"
+              startId="Package\Alimentation Dim_article\Location (Categorie).Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de tri]"
+              endId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée gauche de jointure de fusion]"
+              name="Sortie de tri"
+              startId="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate.Outputs[Sortie de tri]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de tri1]"
+              endId="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam.Inputs[Entrée droite de jointure de fusion]"
+              name="Sortie de tri"
+              startId="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate.Outputs[Sortie de tri]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de tri2]"
+              endId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée gauche de jointure de fusion]"
+              name="Sortie de tri"
+              startId="Package\Alimentation Dim_article\Trier sur CodeGam.Outputs[Sortie de tri]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de tri3]"
+              endId="Package\Alimentation Dim_article\Jointure de fusion.Inputs[Entrée droite de jointure de fusion]"
+              name="Sortie de tri"
+              startId="Package\Alimentation Dim_article\Trier Gammes sur CodeGam.Outputs[Sortie de tri]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de tri4]"
+              endId="Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée droite de jointure de fusion]"
+              name="Sortie de tri"
+              startId="Package\Alimentation Dim_article\Trier L sur CodeCate.Outputs[Sortie de tri]" />
+            <path
+              refId="Package\Alimentation Dim_article.Paths[Sortie de tri5]"
+              endId="Package\Alimentation Dim_article\Jointure de fusion 1.Inputs[Entrée gauche de jointure de fusion]"
+              name="Sortie de tri"
+              startId="Package\Alimentation Dim_article\Trier sur codeCate.Outputs[Sortie de tri]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="193.6,41.6"
+          Id="Package\Alimentation Dim_article"
+          TopLeft="140.714286013829,109.352941080619" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Alimentation Dim_article">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\Alimentation Dim_article\Location (Article)"
+          TopLeft="114.285714528999,38.999999965815" />
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\Alimentation Dim_article\Location(GrilleTarifs)"
+          TopLeft="996.428573549706,14.5294117519703" />
+        <NodeLayout
+          Size="244.8,41.6"
+          Id="Package\Alimentation Dim_article\Trier Art sur CodeGam et CodeCate"
+          TopLeft="334.285714997321,41.294117610863" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de source OLE DB]"
+          TopLeft="272.685714528999,60.947058788339">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="61.6000004683223,0"
+              Start="0,0"
+              End="54.1000004683223,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="54.1000004683223,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="277.6,41.6"
+          Id="Package\Alimentation Dim_article\Trier GrilleTarifs sur CodeGamet CodeCate"
+          TopLeft="642.857144225617,42.0588234925456" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de source OLE DB1]"
+          TopLeft="996.428573549706,35.3294117519703">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-75.9714293240885,27.5294117405753"
+              Start="0,0"
+              End="-68.4714293240885,27.5294117405753">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-33.9857146620442,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-33.9857146620442,0"
+                    Point2="-37.9857146620442,0"
+                    Point3="-37.9857146620442,4" />
+                  <mssgle:LineSegment
+                    End="-37.9857146620442,23.5294117405753" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-37.9857146620442,23.5294117405753"
+                    Point2="-37.9857146620442,27.5294117405753"
+                    Point3="-41.9857146620442,27.5294117405753" />
+                  <mssgle:LineSegment
+                    End="-68.4714293240885,27.5294117405753" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="243.2,41.6"
+          Id="Package\Alimentation Dim_article\Jointure sur CodeCate et CodeGam"
+          TopLeft="162.857143203823,155.235293981577" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de tri]"
+          TopLeft="456.685714997321,82.894117610863">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-211.428571793498,72.3411763707144"
+              Start="0,0"
+              End="-211.428571793498,64.8411763707144">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.1210149347003" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.1210149347003"
+                    Point2="0,43.1210149347003"
+                    Point3="-4,43.1210149347003" />
+                  <mssgle:LineSegment
+                    End="-207.428571793498,43.1210149347003" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-207.428571793498,43.1210149347003"
+                    Point2="-211.428571793498,43.1210149347003"
+                    Point3="-211.428571793498,47.1210149347003" />
+                  <mssgle:LineSegment
+                    End="-211.428571793498,64.8411763707144" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de tri1]"
+          TopLeft="781.657144225617,83.6588234925456">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-458.000001021795,71.5764704890317"
+              Start="0,0"
+              End="-458.000001021795,64.0764704890317">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.6651902522856" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38.6651902522856"
+                    Point2="0,42.6651902522856"
+                    Point3="-4,42.6651902522856" />
+                  <mssgle:LineSegment
+                    End="-454.000001021795,42.6651902522856" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-454.000001021795,42.6651902522856"
+                    Point2="-458.000001021795,42.6651902522856"
+                    Point3="-458.000001021795,46.6651902522856" />
+                  <mssgle:LineSegment
+                    End="-458.000001021795,64.0764704890317" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Alimentation Dim_article\Location (Gammes)"
+          TopLeft="974.285716359713,159.05882338999" />
+        <NodeLayout
+          Size="211.2,41.6"
+          Id="Package\Alimentation Dim_article\Trier Gammes sur CodeGam"
+          TopLeft="697.142858626891,164.411764561769" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de source OLE DB2]"
+          TopLeft="974.285716359713,182.53529397588">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-65.9428577328213,0"
+              Start="0,0"
+              End="-58.4428577328213,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-58.4428577328213,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Alimentation Dim_article\Trier sur CodeGam"
+          TopLeft="491.428572474694,160.588235153356" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de jointure de fusion]"
+          TopLeft="406.057143203823,178.711764567467">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="85.3714292708713,0"
+              Start="0,0"
+              End="77.8714292708713,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="77.8714292708713,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Alimentation Dim_article\Jointure de fusion"
+          TopLeft="167.14285749866,235.529411558255" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de tri2]"
+          TopLeft="575.028572474694,202.188235153356">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-352.419048309367,33.3411764048994"
+              Start="0,0"
+              End="-352.419048309367,25.8411764048994">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.8095379810573" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.8095379810573"
+                    Point2="0,19.8095379810573"
+                    Point3="-4,19.8095379810573" />
+                  <mssgle:LineSegment
+                    End="-348.419048309367,19.8095379810573" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-348.419048309367,19.8095379810573"
+                    Point2="-352.419048309367,19.8095379810573"
+                    Point3="-352.419048309367,23.8095379810573" />
+                  <mssgle:LineSegment
+                    End="-352.419048309367,25.8411764048994" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de tri3]"
+          TopLeft="802.742858626891,206.011764561769">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-528.666667794898,29.5176469964861"
+              Start="0,0"
+              End="-528.666667794898,22.0176469964861">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.5378019715708" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.5378019715708"
+                    Point2="0,17.5378019715708"
+                    Point3="-4,17.5378019715708" />
+                  <mssgle:LineSegment
+                    End="-524.666667794898,17.5378019715708" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-524.666667794898,17.5378019715708"
+                    Point2="-528.666667794898,17.5378019715708"
+                    Point3="-528.666667794898,21.5378019715708" />
+                  <mssgle:LineSegment
+                    End="-528.666667794898,22.0176469964861" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\Alimentation Dim_article\Location (Categorie)"
+          TopLeft="973.571430643907,243.176470375082" />
+        <NodeLayout
+          Size="175.2,41.6"
+          Id="Package\Alimentation Dim_article\Trier L sur CodeCate"
+          TopLeft="766.428573060097,249.294117428543" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de source OLE DB3]"
+          TopLeft="973.571430643907,267.035293901812">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-31.9428575838099,0"
+              Start="0,0"
+              End="-24.4428575838099,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-24.4428575838099,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Alimentation Dim_article\Trier sur codeCate"
+          TopLeft="463.57142955825,249.294117428543" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de jointure de fusion1]"
+          TopLeft="329.54285749866,256.329411558255">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="134.02857205959,13.7647058702875"
+              Start="0,0"
+              End="126.52857205959,13.7647058702875">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="63.0142860297951,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="63.0142860297951,0"
+                    Point2="67.0142860297951,0"
+                    Point3="67.0142860297951,4" />
+                  <mssgle:LineSegment
+                    End="67.0142860297951,9.76470587028746" />
+                  <mssgle:CubicBezierSegment
+                    Point1="67.0142860297951,9.76470587028746"
+                    Point2="67.0142860297951,13.7647058702875"
+                    Point3="71.0142860297951,13.7647058702875" />
+                  <mssgle:LineSegment
+                    End="126.52857205959,13.7647058702875" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\Alimentation Dim_article\Jointure de fusion 1"
+          TopLeft="620.714287035623,312.764705608202" />
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de tri4]"
+          TopLeft="766.428573060097,270.094117428543">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-32.3809526911399,42.6705881796595"
+              Start="0,0"
+              End="-32.3809526911399,35.1705881796595">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-28.3809526911399,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-28.3809526911399,0"
+                    Point2="-32.3809526911399,0"
+                    Point3="-32.3809526911399,4" />
+                  <mssgle:LineSegment
+                    End="-32.3809526911399,35.1705881796595" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Alimentation Dim_article.Paths[Sortie de tri5]"
+          TopLeft="628.37142955825,270.094117428543">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="51.0095241440396,42.6705881796597"
+              Start="0,0"
+              End="51.0095241440396,35.1705881796597">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="47.0095241440396,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="47.0095241440396,0"
+                    Point2="51.0095241440396,0"
+                    Point3="51.0095241440396,4" />
+                  <mssgle:LineSegment
+                    End="51.0095241440396,35.1705881796597" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim_article\Location (Article)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim_article\Location(GrilleTarifs)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim_article\Location (Gammes)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Alimentation Dim_article\Location (Categorie)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

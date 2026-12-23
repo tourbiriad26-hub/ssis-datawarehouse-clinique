@@ -1,0 +1,1406 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2/4/2026 3:25:09 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ul7259"
+  DTS:CreatorName="ul7259\sql"
+  DTS:DTSID="{99BFD70D-ECD4-4920-9FA4-4D3D40BE1082}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="alimentation_Dim_animal"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{92AD33F8-6D0B-4593-9CFE-26EA0D49F95B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[C:\Users\sql\Downloads\CLINIQUE (1).accdb]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{347C8798-708D-4C80-966C-865135F5233F}"
+      DTS:ObjectName="C:\Users\sql\Downloads\CLINIQUE (1).accdb">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=C:\Users\sql\Downloads\CLINIQUE (1).accdb;Provider=Microsoft.ACE.OLEDB.12.0;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[C:\Users\sql\Downloads\CLINIQUE (1).accdb 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{872D2500-B2F9-48AB-B4B2-1E0FD96F23EC}"
+      DTS:ObjectName="C:\Users\sql\Downloads\CLINIQUE (1).accdb 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=C:\Users\sql\Downloads\CLINIQUE (1).accdb;Provider=Microsoft.ACE.OLEDB.12.0;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yass]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7EDBDC3F-63C1-42E4-A534-68D1388468C0}"
+      DTS:ObjectName="LocalHost.DW_CLINIQUE_Yass">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_CLINIQUE_Yass;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_Dim_animal-{7EDBDC3F-63C1-42E4-A534-68D1388468C0}LocalHost.DW_CLINIQUE_Yass;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A80E3B7A-3564-427C-8883-6CB5ADD85889}"
+      DTS:ObjectName="LocalHost.DW_CLINIQUE_Yassine">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=DW_CLINIQUE_Yassine;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-alimentation_Dim_animal-{A80E3B7A-3564-427C-8883-6CB5ADD85889}LocalHost.DW_CLINIQUE_Yassine;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Dim_Animal"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{4E179BA3-AA6B-4194-8955-2F60C075A602}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim_Animal"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim_Animal\animal"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="animal"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Animal</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Animal\animal.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[C:\Users\sql\Downloads\CLINIQUE (1).accdb 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[C:\Users\sql\Downloads\CLINIQUE (1).accdb 1]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniId]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniId]"
+                      length="8"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniId]"
+                      name="AniId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCli]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniCli]"
+                      length="10"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCli]"
+                      name="AniCli"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniNom]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniNom]"
+                      length="35"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniNom]"
+                      name="AniNom"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniType]"
+                      length="20"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniType]"
+                      name="AniType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniRace]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniRace]"
+                      length="20"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniRace]"
+                      name="AniRace"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniDN]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniDN]"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniDN]"
+                      name="AniDN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniSexe]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniSexe]"
+                      length="7"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniSexe]"
+                      name="AniSexe"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCouleur]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniCouleur]"
+                      length="50"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCouleur]"
+                      name="AniCouleur"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniSteril]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniSteril]"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniSteril]"
+                      name="AniSteril"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniTaille]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniTaille]"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniTaille]"
+                      name="AniTaille"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniPoids]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniPoids]"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniPoids]"
+                      name="AniPoids"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniDecede]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniDecede]"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniDecede]"
+                      name="AniDecede"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniPhoto]"
+                      dataType="image"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniPhoto]"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniPhoto]"
+                      name="AniPhoto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCommentaires]"
+                      dataType="nText"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniCommentaires]"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCommentaires]"
+                      name="AniCommentaires"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniId]"
+                      dataType="wstr"
+                      length="8"
+                      name="AniId" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniCli]"
+                      dataType="wstr"
+                      length="10"
+                      name="AniCli" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniNom]"
+                      dataType="wstr"
+                      length="35"
+                      name="AniNom" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniType]"
+                      dataType="wstr"
+                      length="20"
+                      name="AniType" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniRace]"
+                      dataType="wstr"
+                      length="20"
+                      name="AniRace" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniDN]"
+                      dataType="date"
+                      name="AniDN" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniSexe]"
+                      dataType="wstr"
+                      length="7"
+                      name="AniSexe" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniCouleur]"
+                      dataType="wstr"
+                      length="50"
+                      name="AniCouleur" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniSteril]"
+                      dataType="bool"
+                      name="AniSteril" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniTaille]"
+                      dataType="r4"
+                      name="AniTaille" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniPoids]"
+                      dataType="r4"
+                      name="AniPoids" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniDecede]"
+                      dataType="bool"
+                      name="AniDecede" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniPhoto]"
+                      dataType="image"
+                      name="AniPhoto" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].ExternalColumns[AniCommentaires]"
+                      dataType="nText"
+                      name="AniCommentaires" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniId]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniId]"
+                      name="AniId" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniCli]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniCli]"
+                      name="AniCli" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniNom]"
+                      dataType="wstr"
+                      length="35"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniNom]"
+                      name="AniNom" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniType]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniType]"
+                      name="AniType" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniRace]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniRace]"
+                      name="AniRace" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniDN]"
+                      dataType="date"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniDN]"
+                      name="AniDN" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniSexe]"
+                      dataType="wstr"
+                      length="7"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniSexe]"
+                      name="AniSexe" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniCouleur]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniCouleur]"
+                      name="AniCouleur" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniSteril]"
+                      dataType="bool"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniSteril]"
+                      name="AniSteril" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniTaille]"
+                      dataType="r4"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniTaille]"
+                      name="AniTaille" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniPoids]"
+                      dataType="r4"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniPoids]"
+                      name="AniPoids" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniDecede]"
+                      dataType="bool"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniDecede]"
+                      name="AniDecede" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniPhoto]"
+                      dataType="image"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniPhoto]"
+                      name="AniPhoto" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniCommentaires]"
+                      dataType="nText"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[AniCommentaires]"
+                      name="AniCommentaires" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_Animal\Dim_animal"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Dim_animal"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_animal]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Animal\Dim_animal.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB].Columns[AniType]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AniType"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB].ExternalColumns[AniType]"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniType]" />
+                    <inputColumn
+                      refId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB].Columns[AniRace]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AniRace"
+                      cachedSortKeyPosition="2"
+                      externalMetadataColumnId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB].ExternalColumns[AniRace]"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniRace]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB].ExternalColumns[id_animal]"
+                      dataType="i4"
+                      name="id_animal" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB].ExternalColumns[AniType]"
+                      dataType="wstr"
+                      length="50"
+                      name="AniType" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB].ExternalColumns[AniRace]"
+                      dataType="wstr"
+                      length="50"
+                      name="AniRace" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_Animal\Dim_animal.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Dim_animal.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Animal\Dim_animal.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\Dim_animal.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Animal\Dim_animal.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_Animal\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_animal]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_animal]) [refTable]
+where [refTable].[AniType] = ? and [refTable].[AniRace] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_animal" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AniType" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AniRace" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniType]};#{Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniRace]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_Animal\Recherche.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.DW_CLINIQUE_Yassine]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_Animal\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Recherche.Inputs[Entrée de recherche].Columns[AniType]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AniType"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniType]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">AniType</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Recherche.Inputs[Entrée de recherche].Columns[AniRace]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AniRace"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniRace]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">AniRace</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_Animal\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\Dim_Animal\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_Animal\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\Dim_Animal\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_Animal\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\Dim_Animal\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Animal\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_Animal\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_Animal\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_Animal\Trier"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Trier;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Trie les données d'entrée en ordre croissant ou décroissant lorsque le tri ne peut pas être effectué à la source. Par exemple, triez les données de vente par 'id de client' avant leur enregistrement dans un fichier plat et leur diffusion dans un autre service. Remarque : nous ne recommandons pas cette transformation dans le cas de flux de données volumineux."
+              name="Trier"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si la transformation de tri supprime les lignes comportant des valeurs de tri en double."
+                  name="EliminateDuplicates">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le nombre maximal de threads à utiliser pour le tri."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri]"
+                  name="Entrée de tri">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniId]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="AniId"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniId]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniCli]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="AniCli"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCli]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniNom]"
+                      cachedDataType="wstr"
+                      cachedLength="35"
+                      cachedName="AniNom"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniNom]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniType]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AniType"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniType]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniRace]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AniRace"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniRace]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniDN]"
+                      cachedDataType="date"
+                      cachedName="AniDN"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniDN]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniSexe]"
+                      cachedDataType="wstr"
+                      cachedLength="7"
+                      cachedName="AniSexe"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniSexe]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniCouleur]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="AniCouleur"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCouleur]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniSteril]"
+                      cachedDataType="bool"
+                      cachedName="AniSteril"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniSteril]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniTaille]"
+                      cachedDataType="r4"
+                      cachedName="AniTaille"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniTaille]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniPoids]"
+                      cachedDataType="r4"
+                      cachedName="AniPoids"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniPoids]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniDecede]"
+                      cachedDataType="bool"
+                      cachedName="AniDecede"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniDecede]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniPhoto]"
+                      cachedDataType="image"
+                      cachedName="AniPhoto"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniPhoto]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Dim_Animal\Trier.Inputs[Entrée de tri].Columns[AniCommentaires]"
+                      cachedDataType="nText"
+                      cachedName="AniCommentaires"
+                      lineageId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCommentaires]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie les options de comparaison pour les données caractères."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Spécifie l'ordre de tri de la colonne."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri]"
+                  isSorted="true"
+                  name="Sortie de tri">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniId]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniId]"
+                      name="AniId">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniId]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniCli]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniCli]"
+                      name="AniCli">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCli]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniNom]"
+                      dataType="wstr"
+                      length="35"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniNom]"
+                      name="AniNom">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniNom]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniType]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniType]"
+                      name="AniType"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniType]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniRace]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniRace]"
+                      name="AniRace"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniRace]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniDN]"
+                      dataType="date"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniDN]"
+                      name="AniDN">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniDN]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniSexe]"
+                      dataType="wstr"
+                      length="7"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniSexe]"
+                      name="AniSexe">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniSexe]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniCouleur]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniCouleur]"
+                      name="AniCouleur">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCouleur]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniSteril]"
+                      dataType="bool"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniSteril]"
+                      name="AniSteril">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniSteril]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniTaille]"
+                      dataType="r4"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniTaille]"
+                      name="AniTaille">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniTaille]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniPoids]"
+                      dataType="r4"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniPoids]"
+                      name="AniPoids">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniPoids]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniDecede]"
+                      dataType="bool"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniDecede]"
+                      name="AniDecede">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniDecede]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniPhoto]"
+                      dataType="image"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniPhoto]"
+                      name="AniPhoto">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniPhoto]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniCommentaires]"
+                      dataType="nText"
+                      lineageId="Package\Dim_Animal\Trier.Outputs[Sortie de tri].Columns[AniCommentaires]"
+                      name="AniCommentaires">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie l'identificateur de traçabilité de la colonne d'entrée associé à cette colonne de sortie."
+                          name="SortColumnId">#{Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB].Columns[AniCommentaires]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim_Animal.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\Dim_Animal\Dim_animal.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\Dim_Animal\Recherche.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\Dim_Animal.Paths[Sortie de source OLE DB]"
+              endId="Package\Dim_Animal\Trier.Inputs[Entrée de tri]"
+              name="Sortie de source OLE DB"
+              startId="Package\Dim_Animal\animal.Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Dim_Animal.Paths[Sortie de tri]"
+              endId="Package\Dim_Animal\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de tri"
+              startId="Package\Dim_Animal\Trier.Outputs[Sortie de tri]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="134.4,41.6"
+          Id="Package\Dim_Animal"
+          TopLeft="170.714286077692,84.8823528667738" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Dim_Animal">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="100,41.6"
+          Id="Package\Dim_Animal\Trier"
+          TopLeft="362.142857913764,45.8823529009588" />
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\Dim_Animal\Recherche"
+          TopLeft="339.285715007965,165.176470443452" />
+        <NodeLayout
+          Size="133.6,41.6"
+          Id="Package\Dim_Animal\Dim_animal"
+          TopLeft="245.714286237347,289.823529157723" />
+        <NodeLayout
+          Size="109.6,41.6"
+          Id="Package\Dim_Animal\animal"
+          TopLeft="134.285714571573,41.2941176108629" />
+        <EdgeLayout
+          Id="Package\Dim_Animal.Paths[Sortie de tri]"
+          TopLeft="412.142857913764,87.4823529009588">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.2571429057997,77.6941175424928"
+              Start="0,0"
+              End="-9.2571429057997,70.1941175424928">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.8470587712464" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.8470587712464"
+                    Point2="0,38.8470587712464"
+                    Point3="-4,38.8470587712464" />
+                  <mssgle:LineSegment
+                    End="-5.2571429057997,38.8470587712464" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.2571429057997,38.8470587712464"
+                    Point2="-9.2571429057997,38.8470587712464"
+                    Point3="-9.2571429057997,42.8470587712464" />
+                  <mssgle:LineSegment
+                    End="-9.2571429057997,70.1941175424928" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_Animal.Paths[Sortie de source OLE DB]"
+          TopLeft="243.885714571573,64.3882352559108">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="118.257143342191,0"
+              Start="0,0"
+              End="110.757143342191,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="110.757143342191,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_Animal.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="402.885715007965,206.776470443452">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-90.3714287706176,83.0470587142715"
+              Start="0,0"
+              End="-90.3714287706176,75.5470587142715">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.5235293571358" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.5235293571358"
+                    Point2="0,41.5235293571358"
+                    Point3="-4,41.5235293571358" />
+                  <mssgle:LineSegment
+                    End="-86.3714287706176,41.5235293571358" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-86.3714287706176,41.5235293571358"
+                    Point2="-90.3714287706176,41.5235293571358"
+                    Point3="-90.3714287706176,45.5235293571358" />
+                  <mssgle:LineSegment
+                    End="-90.3714287706176,75.5470587142715" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-136.687726104059,46.5235293571358,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Animal\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_animal]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Animal\Dim_animal">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_Animal\animal">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

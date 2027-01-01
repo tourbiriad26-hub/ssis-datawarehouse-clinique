@@ -1,6 +1,6 @@
 # Alimentation d'un Data Warehouse avec SSIS
 
-> Entrepôt de données d'une clinique vétérinaire sous SQL Server, alimenté par des packages SSIS (dimensions temps, localisation, animal, article et table de faits).
+> Entrepôt de données d'une clinique vétérinaire sous SQL Server, alimenté par des packages SSIS (dimensions temps, localisation, animal et table de faits).
 
 **BUT Science des Données – IUT de Lille (Roubaix)** · BUT 2 · S3 · 2025  
 **Équipe :** Projet individuel  
@@ -12,13 +12,13 @@
 ## Ce que j'ai réalisé
 - Modèle en étoile conçu à partir des besoins d'analyse (trimestre, semestre, année, ville, département, type et race).
 - Script de création de l'entrepôt DW_CLINIQUE sous SQL Server.
-- Un package SSIS par dimension (Temps, Localisation, Animal, Article) et un package pour la table de faits.
+- Six packages SSIS pour alimenter les dimensions (Temps, Localisation, Animal) et la table de faits.
 - Projet Visual Studio Integration Services déployable (.ispac).
 
 ## En chiffres
 | packages SSIS | dimensions | table de faits |
 |---|---|---|
-| **5** | **4** | **1** |
+| **6** | **3** | **1** |
 
 ## Contenu du dépôt
 ```
